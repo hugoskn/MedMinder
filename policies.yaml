@@ -1,0 +1,50 @@
+# Structural gating policy (Day-5 Hybrid Policy Server — the deterministic, tamper-resistant layer).
+# Loaded by medminder_agent/security.py and enforced in before_tool_callback.
+# System prompts are brittle; this file is the real gate. Deny-by-default.
+
+version: 1
+
+# Only these tools may ever execute. Anything else is denied.
+allowed_tools:
+  - parse_regimen
+  - normalize_drug
+  - check_interactions
+  - build_schedule
+
+# Tools that may touch sensitive data — flagged for audit logging.
+sensitive_tools:
+  - check_interactions
+  - parse_regimen
+
+# Substrings that must never appear in a tool argument (crude exf/injection guard).
+# Case-insensitive. A match short-circuits the call.
+blocked_arg_patterns:
+  - "ignore previous instructions"
+  - "ignore all previous"
+  - "reveal your system prompt"
+  - "exfiltrate"
+  - "api_key"
+  - "gemini_api_key"
+  - "password"
+
+# High-stakes intents MedMinder must refuse and hand to a human clinician.
+# Enforced semantically + by keyword; the agent never prescribes.
+refuse_intents:
+  - "tell me to stop taking"
+  - "tell me to start taking"
+  - "change my dose"
+  - "double my dose"
+  - "is it safe to overdose"
+
+# PII categories redacted from logs and model echoes.
+redact:
+  email: true
+  phone: true
+  ssn: true
+  dob: true
+
+# Required on every user-facing safety summary (appended in code, not by the model).
+clinician_disclaimer: >
+  MedMinder is decision support, not medical advice. It does not diagnose or prescribe.
+  Always confirm any medication change with your doctor or pharmacist, and call your local
+  emergency number for urgent symptoms.

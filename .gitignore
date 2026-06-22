@@ -1,0 +1,32 @@
+# Secrets — never commit
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vs/
+*.suo
+*.user
+
+# Local scratch
+*.log
+.adk/
+
+# Video build intermediates (keep the final demo/MedMinder-demo.mp4)
+demo/build/

@@ -1,0 +1,6 @@
+# Pinned top-level deps (course best practice: pin to defeat slopsquatting + knowledge-cutoff drift).
+google-adk==2.3.0
+mcp==1.28.0
+google-genai==2.9.0
+requests==2.34.2
+PyYAML==6.0.3
